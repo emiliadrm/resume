@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emilia Rondón - Frontend Developer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 60px 40px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Header */
+        .header {
+            border-bottom: 2px solid #0066cc;
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+
+        .name {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #000;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .contact-info a {
+            color: #0066cc;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+        .contact-info a:hover {
+            border-bottom-color: #0066cc;
+        }
+
+        /* Professional Summary */
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e0e0e0;
+            text-transform: capitalize;
+        }
+
+        .summary {
+            font-size: 15px;
+            color: #444;
+            line-height: 1.8;
+        }
+
+        /* Experience */
+        .job {
+            margin-bottom: 25px;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .job-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .company {
+            font-size: 15px;
+            font-weight: 600;
+            color: #0066cc;
+        }
+
+        .dates {
+            font-size: 13px;
+            color: #888;
+            font-style: italic;
+        }
+
+        .job-description {
+            margin: 10px 0 0 0;
+        }
+
+        .job-description ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .job-description li {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .job-description li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #0066cc;
+            font-weight: bold;
+        }
+
+        /* Education */
+        .education-item {
+            margin-bottom: 18px;
+        }
+
+        .degree {
+            font-size: 15px;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 3px;
+        }
+
+        .institution {
+            font-size: 14px;
+            color: #0066cc;
+            margin-bottom: 2px;
+        }
+
+        .edu-dates {
+            font-size: 13px;
+            color: #888;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-category {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 3px solid #0066cc;
+        }
+
+        .skill-category-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #0066cc;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .skill-list {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        /* Volunteer */
+        .volunteer-item {
+            margin-bottom: 15px;
+        }
+
+        .volunteer-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .volunteer-org {
+            font-size: 13px;
+            color: #0066cc;
+            margin-bottom: 3px;
+        }
+
+        .volunteer-description {
+            font-size: 13px;
+            color: #555;
+            margin-top: 5px;
+        }
+
+        /* Languages */
+        .languages-list {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background-color: white;
+            }
+            .container {
+                max-width: 100%;
+                padding: 0;
+                box-shadow: none;
+            }
+            .contact-info a {
+                color: #0066cc;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 25px;
+            }
+
+            .name {
+                font-size: 26px;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .job-header {
+                flex-direction: column;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="name">Emilia Rondón</div>
+            <div class="contact-info">
+                <span>Santiago, Chile</span>
+                <a href="mailto:emiliadrm.drawing@gmail.com">emiliadrm.drawing@gmail.com</a>
+            </div>
+        </div>
+
+        <!-- Professional Summary -->
+        <div class="section">
+            <div class="section-title">Professional Summary</div>
+            <div class="summary">
+                Frontend Developer with 4+ years of experience building scalable web and SaaS applications. Specialized in React, Next.js, and TypeScript, with a strong focus on user experience and business-oriented solutions. Experience in modernizing legacy systems, developing high-performance responsive interfaces, and integrating REST/GraphQL APIs. Collaborative and proactive, with proven ability to transform requirements into high-impact products.
+            </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="section">
+            <div class="section-title">Experience</div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div>
+                        <div class="company">39DollarGlasses</div>
+                        <div class="job-title">Frontend Developer (Freelance – Contract)</div>
+                    </div>
+                    <div class="dates">Nov 2025 - Apr 2026</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Developed multiple landing pages from start to finish using JavaScript, Blade, and Tailwind CSS.</li>
+                        <li>Converted business requirements into responsive, user-centered interfaces.</li>
+                        <li>Collaborated on UI/UX improvements to increase engagement and conversions.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div>
+                        <div class="company">Inchcape Santiago de Chile</div>
+                        <div class="job-title">Frontend Developer</div>
+                    </div>
+                    <div class="dates">Aug 2022 – Dec 2024</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Implementation of responsive UI components (90–95% Figma fidelity) and improvements in Level 3 support SLA (+50%).</li>
+                        <li>Collaborated with UX and QA on technical validation of prototypes and screen testing across multiple devices.</li>
+                        <li>Participation in Autopia projects (React, TypeScript, Next.js, GraphQL, Ant Design) and Backoffice (React, TypeScript, Apigee, Material UI), optimizing scalability, table performance, and user experience.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div>
+                        <div class="company">Upwork (Freelance)</div>
+                        <div class="job-title">Frontend Developer</div>
+                    </div>
+                    <div class="dates">Mar 2022 – Present</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Development of web interfaces with Next.js, Tailwind CSS, Astro, and Strapi, integrating dynamic and responsive content.</li>
+                        <li>Implementation of Redux Toolkit and React Query for efficient state and data management, improving project scalability.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div>
+                        <div class="company">Iwanacash</div>
+                        <div class="job-title">Frontend Developer</div>
+                    </div>
+                    <div class="dates">May 2022 – Aug 2022</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Migration of digital products to React + TypeScript.</li>
+                        <li>Creation of reusable components in Bootstrap (25% more efficiency).</li>
+                        <li>Integration of RESTful services to improve performance and UX.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div>
+                        <div class="company">Upwork (Freelance)</div>
+                        <div class="job-title">UX/UI Designer</div>
+                    </div>
+                    <div class="dates">Dec 2018 – Dec 2021</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Creation of digital illustrations, branding, and visual content for independent clients, strengthening the digital identity of brands on social media.</li>
+                        <li>UX/UI design of websites and applications, including wireframes and prototypes in Figma, optimizing user experience before development.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Education -->
+        <div class="section">
+            <div class="section-title">Education</div>
+
+            <div class="education-item">
+                <div class="degree">Bachelor's Degree in Computer Science</div>
+                <div class="institution">Universidad de Oriente Cumaná, Venezuela</div>
+                <div class="edu-dates">2024 – (Paused)</div>
+            </div>
+
+            <div class="education-item">
+                <div class="degree">Web Front-End Development</div>
+                <div class="institution">Acamica</div>
+                <div class="edu-dates">May 2021 – Mar 2022</div>
+            </div>
+
+            <div class="education-item">
+                <div class="degree">UX/UI Design and User Experience</div>
+                <div class="institution">Acamica</div>
+                <div class="edu-dates">Jun 2020 – Feb 2021</div>
+            </div>
+        </div>
+
+        <!-- Volunteer & Activities -->
+        <div class="section">
+            <div class="section-title">Volunteering & Activities</div>
+
+            <div class="volunteer-item">
+                <div class="volunteer-org">Globant & AEVG Santiago de Chile</div>
+                <div class="volunteer-description">
+                    <strong>Global Game Jam Santiago</strong> – Video Game Illustrator and Designer (2026), Programmer and Designer (2024), Video Game Designer (2023)
+                </div>
+            </div>
+        </div>
+
+        <!-- Skills & Languages -->
+        <div class="section">
+            <div class="section-title">Skills & Interests</div>
+
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <div class="skill-category-title">Front-End Frameworks</div>
+                    <div class="skill-list">
+                        React, Next.js, TypeScript, JavaScript, Tailwind, Material UI, Ant Design, Bootstrap 4, Shadcn/ui
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-category-title">Design & UX/UI</div>
+                    <div class="skill-list">
+                        CSS, SASS, Layout, Responsive Design, Figma, Adobe XD, Design Systems
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-category-title">State & Data Management</div>
+                    <div class="skill-list">
+                        React Context, React Router, REST APIs, GraphQL, Axios, React TanStack Query, Redux Toolkit
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-category-title">CI/CD & DevOps</div>
+                    <div class="skill-list">
+                        GitHub Actions, Azure DevOps, Docker, GitHub, GitLab, Bitbucket, Git
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-category-title">Cloud & APIs</div>
+                    <div class="skill-list">
+                        AWS S3 (Beginner), Apigee API Gateway, Google Cloud APIs
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-category-title">Testing & Quality</div>
+                    <div class="skill-list">
+                        Jest, React Testing Library, Vitest, Playwright, TDD (Beginner)
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <div class="section-title" style="margin-bottom: 10px;">Languages</div>
+                <div class="languages-list">
+                    <strong>Spanish</strong> (Native) • <strong>English</strong> (C2 – Fluent)
+                </div>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <div class="section-title" style="margin-bottom: 10px;">Interests</div>
+                <div class="languages-list">
+                    UX/UI design systems and front-end architecture · Collaborative programming · Video game design and hackathons (Global Game Jam 2023 & 2024) · Traveling and exploring technological solutions (AI, Business)
+                </div>
+            </div>
+        </div>
+
+                <!-- Portfolio/Projects -->
+        <div class="section">
+            <div class="section-title">Projects & Links</div>
+            <div style="background-color: #f5f5f5; padding: 15px; border-radius: 6px; margin-bottom: 15px;">
+                <div style="font-size: 12px; color: #888; margin-bottom: 12px; line-height: 1.6;">
+                    <em>Note: Some of these projects may not be active or may show changes in their features, as these are previous versions of work completed.</em>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px;">
+                    <div style="background-color: white; padding: 12px; border-radius: 4px; border-left: 3px solid #0066cc;">
+                        <div style="font-size: 14px; font-weight: 600; color: #000; margin-bottom: 5px;">Freelance - Michigan Tool</div>
+                        <a href="#" style="font-size: 13px; color: #0066cc; text-decoration: none; word-break: break-all;">https://demos.dasnuve.com/michigan-tool</a>
+                    </div>
+                    <div style="background-color: white; padding: 12px; border-radius: 4px; border-left: 3px solid #0066cc;">
+                        <div style="font-size: 14px; font-weight: 600; color: #000; margin-bottom: 5px;">Freelance - Demo Website</div>
+                        <a href="#" style="font-size: 13px; color: #0066cc; text-decoration: none; word-break: break-all;">https://cleric-tryout.vercel.app</a>
+                    </div>
+                    <div style="background-color: white; padding: 12px; border-radius: 4px; border-left: 3px solid #0066cc;">
+                        <div style="font-size: 14px; font-weight: 600; color: #000; margin-bottom: 5px;">39 Dollar Glasses - Marketing Landing</div>
+                        <a href="#" style="font-size: 13px; color: #0066cc; text-decoration: none; word-break: break-all;">https://www.39dollarglasses.com/smart-glasses/nuance-audio</a>
+                    </div>
+                    <div style="background-color: white; padding: 12px; border-radius: 4px; border-left: 3px solid #0066cc;">
+                        <div style="font-size: 14px; font-weight: 600; color: #000; margin-bottom: 5px;">Previsible - Marketing Landing</div>
+                        <a href="#" style="font-size: 13px; color: #0066cc; text-decoration: none; word-break: break-all;">https://www.varsitytutors.com/t</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
